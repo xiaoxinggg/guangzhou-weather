@@ -1,0 +1,24 @@
+{
+  "permissions": {
+    "allow": [
+      "WebSearch",
+      "WebFetch(domain:www.msn.com)",
+      "WebFetch(domain:data.cma.cn)",
+      "Bash(pip --version)",
+      "Bash(pip install *)",
+      "Bash(python main.py)",
+      "Bash(curl -s http://localhost:8000/api/meta)",
+      "mcp__web-reader__webReader",
+      "WebFetch(domain:console.qweather.com)",
+      "Bash(taskkill /F /IM python.exe)",
+      "Bash(set QWEATHER_KEY=a67e169b15674664a11f0870efefaf8f)",
+      "Bash(curl *)",
+      "Bash(python *)",
+      "Bash(rm -rf \"D:\\\\AI\\\\天气助手\\\\backend\\\\__pycache__\")",
+      "Bash(netstat -ano)",
+      "Bash(cmd //c \"for /f \\\\\"tokens=5\\\\\" %a in \\('netstat -ano ^| findstr :8000 ^| findstr LISTENING'\\) do taskkill /F /PID %a\")",
+      "Bash(cmd //c \"for /f \\\\\"tokens=5\\\\\" %a in \\('netstat -ano ^| findstr :8000 ^| findstr LISTENING'\\) do @taskkill /F /PID %a >nul 2>&1\")",
+      "Bash(findstr \":8000.*LISTENING\")"
+    ]
+  }
+}

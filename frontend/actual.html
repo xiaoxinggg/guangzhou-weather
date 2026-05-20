@@ -1,0 +1,162 @@
+<!DOCTYPE html><html lang="zh-CN"><head><meta charset="UTF-8"><meta name="viewport" content="width=device-width, initial-scale=1.0"><title>实际每小时降雨</title><style>
+:root{
+  --blue:#0b6ff3;--blue2:#0f7cff;--green:#12a566;--text:#111827;--muted:#6b7280;--line:#e5e7eb;--bg:#f6f8fb;--card:#fff;
+}
+*{box-sizing:border-box} body{margin:0;font-family:-apple-system,BlinkMacSystemFont,"Segoe UI","Microsoft YaHei",Arial,sans-serif;background:var(--bg);color:var(--text)}
+.app{display:flex;min-height:100vh}.sidebar{width:260px;background:#fff;border-right:1px solid var(--line);padding:28px 14px;display:flex;flex-direction:column;gap:28px;position:fixed;left:0;top:0;bottom:0}.brand{display:flex;align-items:center;gap:14px;padding:0 16px}.logo{width:54px;height:54px;position:relative}.logo:before{content:"";position:absolute;left:6px;top:13px;width:34px;height:22px;border:6px solid var(--blue);border-radius:18px;background:#fff}.logo:after{content:"";position:absolute;left:14px;bottom:0;width:5px;height:18px;background:var(--blue);box-shadow:14px 0 0 var(--blue),28px 0 0 var(--blue);border-radius:6px;transform:skewX(-18deg)}.brand h1{font-size:24px;margin:0;font-weight:800;letter-spacing:.5px}.brand p{margin:3px 0 0;font-size:12px;font-weight:700;letter-spacing:1px}.nav{display:flex;flex-direction:column;gap:10px}.nav a{height:58px;border-radius:8px;display:flex;align-items:center;gap:14px;padding:0 22px;text-decoration:none;color:#1f2937;font-size:18px;font-weight:700}.nav a.active{background:var(--blue);color:white;box-shadow:0 8px 20px rgba(11,111,243,.22)}.nav svg{width:24px;height:24px}.sideFoot{margin-top:auto;border-top:1px solid var(--line);padding:18px 16px 0;color:#4b5563;line-height:2;font-size:13px}.main{margin-left:260px;width:calc(100% - 260px);padding:22px 28px 28px}.top{display:flex;justify-content:space-between;gap:20px;align-items:flex-start}.title h2{margin:0;font-size:32px;line-height:1.15;font-weight:900}.title p{margin:10px 0 0;font-size:15px;color:#4b5563}.status{display:flex;align-items:center;gap:16px;white-space:nowrap;font-size:14px}.pill{background:#eaf2ff;color:#0a63d8;border:1px solid #c9ddff;padding:6px 11px;border-radius:7px;font-weight:700}.switch{width:54px;height:28px;border-radius:16px;background:var(--blue);position:relative;display:inline-block;vertical-align:middle;cursor:pointer}.switch:after{content:"";position:absolute;width:22px;height:22px;border-radius:50%;background:white;right:3px;top:3px;box-shadow:0 2px 6px rgba(0,0,0,.25)}.switch.off{background:#cbd5e1}.switch.off:after{right:29px}.btn{height:44px;border:0;border-radius:7px;padding:0 20px;font-size:16px;font-weight:800;cursor:pointer;display:inline-flex;align-items:center;gap:8px}.btn.primary{background:var(--blue);color:white}.btn.excel{border:1px solid #19a76f;color:#0e8c58;background:#fff}.btn:hover{filter:brightness(.97)}.filter{margin-top:20px;background:white;border:1px solid var(--line);border-radius:10px;padding:16px 18px;display:grid;grid-template-columns:430px 1fr auto auto;gap:18px;align-items:end;box-shadow:0 4px 14px rgba(15,23,42,.04)}.field label{font-size:15px;font-weight:800;display:block;margin-bottom:8px}.datebox{display:flex;align-items:center;gap:8px}.datebox input{height:38px;border:1px solid #d7dde7;border-radius:7px;padding:0 10px;font-size:14px;min-width:190px}.datebox span{color:#6b7280}.selectbox{min-height:40px;border:1px solid #d7dde7;border-radius:7px;padding:5px 8px;display:flex;align-items:center;gap:7px;flex-wrap:wrap;background:#fff;cursor:pointer}.chip{background:#eef5ff;border:1px solid #bdd6ff;color:#0966d8;border-radius:5px;padding:5px 10px;font-size:14px;font-weight:700}.drop{position:relative}.menu{display:none;position:absolute;z-index:10;top:76px;left:0;width:360px;background:#fff;border:1px solid var(--line);box-shadow:0 18px 48px rgba(15,23,42,.18);border-radius:10px;padding:10px;grid-template-columns:1fr 1fr;gap:6px}.menu.show{display:grid}.menu label{font-size:14px;font-weight:700;padding:8px;border-radius:6px;cursor:pointer}.menu label:hover{background:#f3f6fb}.card{background:white;border:1px solid var(--line);border-radius:12px;margin-top:16px;box-shadow:0 4px 14px rgba(15,23,42,.05);padding:18px}.cardHead{display:flex;justify-content:space-between;align-items:center;margin-bottom:10px}.card h3{margin:0;font-size:20px;font-weight:900}.note{font-size:14px;color:#374151}.info{display:inline-flex;align-items:center;justify-content:center;width:18px;height:18px;border:1px solid #a9b2c1;border-radius:50%;font-size:12px;color:#64748b;margin-left:6px}.heatwrap{overflow-x:auto;padding:8px 2px 0}.heatgrid{display:grid;grid-auto-rows:18px;gap:1px;min-width:1480px}.heatCell{height:18px;border:1px solid rgba(255,255,255,.55);font-size:0}.heatLabel{height:18px;display:flex;align-items:center;justify-content:flex-end;padding-right:10px;font-size:13px;font-weight:700;color:#1f2937}.hourLabel,.dateLabel{height:18px;text-align:center;font-size:12px;font-weight:700;color:#111827}.dateLabel{font-size:14px}.legend{display:flex;align-items:center;gap:14px;margin:14px 0 0 22px}.grad{height:16px;flex:1;max-width:1460px;background:linear-gradient(90deg,#f7fbff 0%,#d9ecff 10%,#72c7ff 23%,#1f8bff 35%,#35d77b 48%,#fff14b 60%,#ff9c1a 72%,#ef233c 83%,#ca19c9 92%,#4b006e 100%);border-radius:2px}.ticks{display:flex;justify-content:space-between;margin-left:76px;margin-top:4px;max-width:1460px;font-size:13px}.tableWrap{overflow-x:auto;border:1px solid var(--line);border-radius:8px}.matrix{border-collapse:collapse;min-width:1500px;width:100%;font-size:14px}.matrix th,.matrix td{border:1px solid #e5e7eb;text-align:center;padding:8px 10px;white-space:nowrap}.matrix th{background:#f8fafc;font-weight:900}.matrix td:first-child,.matrix th:first-child{position:sticky;left:0;background:#fff;font-weight:900;z-index:1}.matrix th:first-child{background:#f8fafc;z-index:2}.scrollHint{height:12px;background:linear-gradient(90deg,#9ca3af 0 62%,#e5e7eb 62%);border-radius:10px;margin-top:8px}.infoStrip{margin-top:14px;background:#eef6ff;border:1px solid #bdd7ff;border-radius:8px;padding:13px 18px;color:#1f2937;display:flex;gap:10px;align-items:center;font-size:16px}.toast{position:fixed;right:28px;bottom:28px;background:#111827;color:white;padding:12px 18px;border-radius:8px;opacity:0;transform:translateY(20px);transition:.25s;z-index:30}.toast.show{opacity:1;transform:translateY(0)}
+@media(max-width:1200px){.sidebar{width:210px}.main{margin-left:210px;width:calc(100% - 210px)}.filter{grid-template-columns:1fr}.status{flex-wrap:wrap}.top{flex-direction:column}}
+</style></head><body>
+<div class="app"><aside class="sidebar"><div class="brand"><div class="logo"></div><div><h1>广州气象</h1><p>GUANGZHOU METEO</p></div></div>
+<nav class="nav"><a class="active" href="actual.html"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M4 20V10M12 20V4M20 20v-7"/></svg>实际降雨</a><a href="forecast.html"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M17.5 19a4.5 4.5 0 0 0 .4-9A6.5 6.5 0 0 0 5.4 8.6 4.8 4.8 0 0 0 6 18h11.5z"/><path d="M8 20l-1 2M13 20l-1 2M18 20l-1 2"/></svg>未来预估</a></nav>
+<div class="sideFoot">数据来源：广州市气象局<br>技术支持：广州市气象服务中心</div></aside>
+<main class="main"><section class="top"><div class="title"><h2>实际每小时降雨</h2><p>查看广州过去各区每小时实际降雨量，支持时间筛选、行政区筛选与 Excel 导出</p></div><div class="status"><span id="updateTime">最近更新：--</span><span class="pill">每30分钟自动更新</span><span>自动更新</span><span id="toggle" class="switch" onclick="toggleAuto()"></span><button class="btn primary" onclick="manualRefresh()">↻ 手动更新</button></div></section>
+<section class="filter"><div class="field"><label>时间</label><div class="datebox"><input id="start" type="datetime-local"><span>~</span><input id="end" type="datetime-local"></div></div><div class="field drop"><label>行政区（多选）</label><div id="districtBox" class="selectbox" onclick="toggleMenu()"></div><div id="districtMenu" class="menu"></div></div><button class="btn primary" onclick="renderAll(true)">应用筛选</button><button class="btn excel" onclick="exportExcel()">▣ 导出 Excel</button></section>
+<section class="card"><div class="cardHead"><h3>各区每小时实际降雨热力图（小时维度）<span class="info">i</span></h3></div><div class="heatwrap"><div id="heatgrid" class="heatgrid"></div></div><div class="legend"><span>mm</span><div class="grad"></div></div><div class="ticks"><span>0</span><span>0.1</span><span>1</span><span>5</span><span>10</span><span>25</span><span>50</span><span>75</span><span>100</span><span>150</span><span>≥200</span></div></section>
+<section class="card"><div class="cardHead"><h3>小时降雨明细（矩阵）</h3><span class="note">导出格式：第一列为行政区，第一行为小时标签</span></div><div class="tableWrap"><table class="matrix"><thead id="thead"></thead><tbody id="tbody"></tbody></table><div class="scrollHint"></div></div></section>
+<div class="infoStrip"><span class="info">i</span><span>Excel 导出将按当前矩阵格式输出：第一列为行政区，第一行为小时标签，单元格为对应小时实际降雨量（mm）。</span></div>
+</main></div><div id="toast" class="toast"></div><script>
+const districtsAll = ['越秀区','荔湾区','海珠区','天河区','白云区','黄埔区','番禺区','花都区','南沙区','从化区','增城区'];
+let selected = [...districtsAll];
+let latestActualHour = null;
+let todayStart = null;
+
+function $id(x){return document.getElementById(x)}
+
+async function init(){
+  const res = await fetch('/api/meta');
+  const meta = await res.json();
+  latestActualHour = meta.latest_actual_hour;
+  todayStart = meta.today_start;
+
+  // 默认时间：最新数据时间往前 10 天 ~ 最新数据时间
+  if (latestActualHour) {
+    const latest = new Date(latestActualHour);
+    const tenDaysAgo = new Date(latest);
+    tenDaysAgo.setDate(tenDaysAgo.getDate() - 10);
+    $id('end').value = toInput(latest);
+    $id('start').value = toInput(tenDaysAgo);
+  }
+
+  updateTime();
+  renderChips(); renderMenu(); renderAll();
+  setInterval(()=>{ if(!$id('toggle').classList.contains('off')) { updateTime(); renderAll(false); } }, 1800000);
+}
+
+function toInput(d){return d.getFullYear()+'-'+String(d.getMonth()+1).padStart(2,'0')+'-'+String(d.getDate()).padStart(2,'0')+'T'+String(d.getHours()).padStart(2,'0')+':00';}
+
+function updateTime(){
+  const d=new Date();
+  const pad=n=>String(n).padStart(2,'0');
+  $id('updateTime').textContent=`最近更新：${d.getFullYear()}-${pad(d.getMonth()+1)}-${pad(d.getDate())} ${pad(d.getHours())}:${pad(d.getMinutes())}`;
+}
+
+function renderChips(){
+  const box=$id('districtBox'); box.innerHTML='';
+  const show=selected.slice(0,7); show.forEach(d=>{const s=document.createElement('span');s.className='chip';s.textContent=d+' ×';s.onclick=(e)=>{e.stopPropagation(); selected=selected.filter(x=>x!==d);renderChips();renderMenu();renderAll();};box.appendChild(s)});
+  if(selected.length>7){const more=document.createElement('span');more.className='chip';more.textContent='+'+(selected.length-7)+'⌄';box.appendChild(more)}
+  if(selected.length===0){const empty=document.createElement('span');empty.style.color='#6b7280';empty.textContent='请选择行政区';box.appendChild(empty)}
+}
+
+function renderMenu(){
+  const menu=$id('districtMenu'); menu.innerHTML='';
+  districtsAll.forEach(d=>{
+    const lab=document.createElement('label');
+    lab.innerHTML=`<input type="checkbox" ${selected.includes(d)?'checked':''}> ${d}`;
+    lab.querySelector('input').onchange=(e)=>{
+      if(e.target.checked && !selected.includes(d)) selected.push(d);
+      if(!e.target.checked) selected=selected.filter(x=>x!==d);
+      renderChips(); renderAll();
+    };
+    menu.appendChild(lab);
+  });
+}
+
+function toggleMenu(){ $id('districtMenu').classList.toggle('show'); }
+document.addEventListener('click',e=>{ if(!e.target.closest('.drop')) $id('districtMenu')?.classList.remove('show'); });
+
+function hours(){
+  const start=new Date($id('start').value); const end=new Date($id('end').value); const arr=[];
+  let d=new Date(start); d.setMinutes(0,0,0);
+  while(d<=end){ arr.push(new Date(d)); d.setHours(d.getHours()+1); if(arr.length>744) break; }
+  return arr;
+}
+
+function label(d){return `${d.getMonth()+1}/${d.getDate()} ${String(d.getHours()).padStart(2,'0')}:00`}
+function shortHour(d){return String(d.getHours()).padStart(2,'0')}
+function dayLabel(d){return `${d.getMonth()+1}/${d.getDate()}`}
+
+function color(v){
+  if(v===0) return '#f7fbff'; if(v<0.1)return '#edf7ff'; if(v<1)return '#d9ecff'; if(v<5)return '#8bd3ff'; if(v<10)return '#1f8bff'; if(v<25)return '#42d96f'; if(v<50)return '#f7ed44'; if(v<75)return '#ff9d1a'; if(v<100)return '#ef233c'; if(v<150)return '#d51cc3'; return '#4b006e';
+}
+
+let cachedData = [];
+
+async function fetchData(){
+  const s = $id('start').value;
+  let e = $id('end').value;
+  if (latestActualHour && e > latestActualHour) e = latestActualHour;
+  const url = `/api/actual?start=${encodeURIComponent(s.replace('T',' ')+':00')}&end=${encodeURIComponent(e.replace('T',' ')+':00')}&districts=${encodeURIComponent(selected.join(','))}`;
+  const res = await fetch(url);
+  const json = await res.json();
+  cachedData = json.data || [];
+  return json.effective_end || e;
+}
+
+function getValue(district, hourStr){
+  const h = `${hourStr.getFullYear()}-${String(hourStr.getMonth()+1).padStart(2,'0')}-${String(hourStr.getDate()).padStart(2,'0')} ${String(hourStr.getHours()).padStart(2,'0')}:00`;
+  const r = cachedData.find(x => x.district === district && x.hour === h);
+  return r ? r.precipitation : 0;
+}
+
+async function renderHeat(){
+  const hs=hours(); const grid=$id('heatgrid'); grid.innerHTML='';
+  const cols=1+hs.length; grid.style.gridTemplateColumns=`72px repeat(${hs.length}, 20px)`;
+  grid.appendChild(document.createElement('div'));
+  let lastDay=''; hs.forEach((h,idx)=>{ const div=document.createElement('div'); div.className='dateLabel'; const dl=dayLabel(h); div.textContent = (dl!==lastDay)?dl:''; if(dl!==lastDay) lastDay=dl; grid.appendChild(div); });
+  grid.appendChild(document.createElement('div'));
+  hs.forEach(h=>{const div=document.createElement('div'); div.className='hourLabel'; div.textContent=(h.getHours()%2===0)?shortHour(h):''; grid.appendChild(div);});
+  selected.forEach(d=>{ const lab=document.createElement('div'); lab.className='heatLabel'; lab.textContent=d; grid.appendChild(lab); hs.forEach((h,i)=>{const c=document.createElement('div'); c.className='heatCell'; const v=getValue(d,h); c.style.background=color(v); c.title=`${d} ${label(h)}：${v} mm`; grid.appendChild(c);}); });
+}
+
+async function renderTable(){
+  const hs=hours(); const thead=$id('thead'), tbody=$id('tbody'); thead.innerHTML=''; tbody.innerHTML='';
+  const tr=document.createElement('tr'); const th=document.createElement('th'); th.textContent='行政区'; tr.appendChild(th);
+  hs.forEach((h,i)=>{ if(i<13 || i===hs.length-1){const t=document.createElement('th'); t.textContent=label(h); tr.appendChild(t);} else if(i===13){const t=document.createElement('th'); t.textContent='…'; tr.appendChild(t);} }); thead.appendChild(tr);
+  selected.forEach(d=>{const r=document.createElement('tr'); const td=document.createElement('td'); td.textContent=d; r.appendChild(td); hs.forEach((h,i)=>{ if(i<13 || i===hs.length-1){const c=document.createElement('td'); c.textContent=getValue(d,h).toFixed(1); r.appendChild(c);} else if(i===13){const c=document.createElement('td'); c.textContent='…'; r.appendChild(c);} }); tbody.appendChild(r);});
+}
+
+async function renderAll(showToast){
+  const effectiveEnd = await fetchData();
+  // 更新时间选择器上限
+  if (latestActualHour && $id('end').value > latestActualHour) {
+    $id('end').value = latestActualHour.replace(' ','T').slice(0,16);
+  }
+  renderHeat(); renderTable();
+  if(showToast) toast('已按时间与行政区重新筛选');
+}
+
+function toast(msg){const t=$id('toast'); t.textContent=msg; t.classList.add('show'); setTimeout(()=>t.classList.remove('show'),1800)}
+
+function exportExcel(){
+  const s = $id('start').value;
+  let e = $id('end').value;
+  if (latestActualHour && e > latestActualHour) e = latestActualHour;
+  const url = `/api/export/actual?start=${encodeURIComponent(s.replace('T',' ')+':00')}&end=${encodeURIComponent(e.replace('T',' ')+':00')}&districts=${encodeURIComponent(selected.join(','))}`;
+  const a=document.createElement('a'); a.href=url; a.download='实际降雨矩阵.xls'; a.click();
+  toast('已生成 Excel 矩阵文件');
+}
+
+async function manualRefresh(){
+  await fetch('/api/refresh', {method:'POST'});
+  const res = await fetch('/api/meta');
+  const meta = await res.json();
+  latestActualHour = meta.latest_actual_hour;
+  updateTime();
+  await renderAll(false);
+  toast('数据已手动刷新');
+}
+
+function toggleAuto(){ $id('toggle').classList.toggle('off'); toast($id('toggle').classList.contains('off')?'已关闭自动更新':'已开启自动更新');}
+
+window.onload=init;
+</script></body></html>
