@@ -1,12 +1,16 @@
-"""和风天气配置 — 使用前请替换 QWEATHER_KEY"""
+"""和风天气配置"""
 
 import os
+import logging
 
 QWEATHER_KEY = os.getenv("QWEATHER_KEY", "")
 QWEATHER_HOST = os.getenv("QWEATHER_HOST", "")
-QWEATHER_BASE = f"https://{QWEATHER_HOST}/v7"
+QWEATHER_BASE = f"https://{QWEATHER_HOST}/v7" if QWEATHER_HOST else ""
 
-# 广州 11 区 → 和风天气 LocationID（需通过 GeoAPI 验证）
+if not QWEATHER_KEY or not QWEATHER_HOST:
+    logging.warning("QWEATHER_KEY 或 QWEATHER_HOST 未设置，API 调用将失败")
+
+# 广州 11 区 → 和风天气 LocationID
 DISTRICT_IDS = {
     "越秀区": "101280104",
     "荔湾区": "101280103",
@@ -24,7 +28,9 @@ DISTRICT_IDS = {
 DISTRICTS = list(DISTRICT_IDS.keys())
 
 # SQLite 数据库路径
-DB_PATH = os.path.join(os.path.dirname(__file__), "..", "data", "weather.db")
+_DB_DIR = os.path.join(os.path.dirname(__file__), "..", "data")
+os.makedirs(_DB_DIR, exist_ok=True)
+DB_PATH = os.path.join(_DB_DIR, "weather.db")
 
 # 同步间隔（分钟）
 SYNC_INTERVAL_MINUTES = 30

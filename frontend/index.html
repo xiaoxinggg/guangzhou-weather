@@ -3,7 +3,7 @@
   --blue:#0b6ff3;--blue2:#0f7cff;--green:#12a566;--text:#111827;--muted:#6b7280;--line:#e5e7eb;--bg:#f6f8fb;--card:#fff;
 }
 *{box-sizing:border-box} body{margin:0;font-family:-apple-system,BlinkMacSystemFont,"Segoe UI","Microsoft YaHei",Arial,sans-serif;background:var(--bg);color:var(--text)}
-.app{display:flex;min-height:100vh}.sidebar{width:260px;background:#fff;border-right:1px solid var(--line);padding:28px 14px;display:flex;flex-direction:column;gap:28px;position:fixed;left:0;top:0;bottom:0;z-index:10}.brand{display:flex;align-items:center;gap:14px;padding:0 16px}.logo{width:54px;height:54px;position:relative}.logo:before{content:"";position:absolute;left:6px;top:13px;width:34px;height:22px;border:6px solid var(--blue);border-radius:18px;background:#fff}.logo:after{content:"";position:absolute;left:14px;bottom:0;width:5px;height:18px;background:var(--blue);box-shadow:14px 0 0 var(--blue),28px 0 0 var(--blue);border-radius:6px;transform:skewX(-18deg)}.brand h1{font-size:24px;margin:0;font-weight:800;letter-spacing:.5px}.brand p{margin:3px 0 0;font-size:12px;font-weight:700;letter-spacing:1px}.nav{display:flex;flex-direction:column;gap:10px}.nav a{height:58px;border-radius:8px;display:flex;align-items:center;gap:14px;padding:0 22px;text-decoration:none;color:#1f2937;font-size:18px;font-weight:700;cursor:pointer}.nav a.active{background:var(--blue);color:white;box-shadow:0 8px 20px rgba(11,111,243,.22)}.nav svg{width:24px;height:24px}.sideFoot{margin-top:auto;border-top:1px solid var(--line);padding:18px 16px 0;color:#4b5563;line-height:2;font-size:13px}.main{margin-left:260px;width:calc(100% - 260px);padding:22px 28px 28px}.top{display:flex;justify-content:space-between;gap:20px;align-items:flex-start}.title h2{margin:0;font-size:32px;line-height:1.15;font-weight:900}.title p{margin:10px 0 0;font-size:15px;color:#4b5563}.status{display:flex;align-items:center;gap:16px;white-space:nowrap;font-size:14px}.pill{background:#eaf2ff;color:#0a63d8;border:1px solid #c9ddff;padding:6px 11px;border-radius:7px;font-weight:700}.switch{width:54px;height:28px;border-radius:16px;background:var(--blue);position:relative;display:inline-block;vertical-align:middle;cursor:pointer}.switch:after{content:"";position:absolute;width:22px;height:22px;border-radius:50%;background:white;right:3px;top:3px;box-shadow:0 2px 6px rgba(0,0,0,.25)}.switch.off{background:#cbd5e1}.switch.off:after{right:29px}.btn{height:44px;border:0;border-radius:7px;padding:0 20px;font-size:16px;font-weight:800;cursor:pointer;display:inline-flex;align-items:center;gap:8px}.btn.primary{background:var(--blue);color:white}.btn.excel{border:1px solid #19a76f;color:#0e8c58;background:#fff}.btn:hover{filter:brightness(.97)}.filter{margin-top:20px;background:white;border:1px solid var(--line);border-radius:10px;padding:16px 18px;display:grid;grid-template-columns:430px 1fr auto auto;gap:18px;align-items:end;box-shadow:0 4px 14px rgba(15,23,42,.04)}.field label{font-size:15px;font-weight:800;display:block;margin-bottom:8px}.datebox{display:flex;align-items:center;gap:8px}.datebox input{height:38px;border:1px solid #d7dde7;border-radius:7px;padding:0 10px;font-size:14px;min-width:190px}.datebox span{color:#6b7280}.selectbox{min-height:40px;border:1px solid #d7dde7;border-radius:7px;padding:5px 8px;display:flex;align-items:center;gap:7px;flex-wrap:wrap;background:#fff;cursor:pointer}.chip{background:#eef5ff;border:1px solid #bdd6ff;color:#0966d8;border-radius:5px;padding:5px 10px;font-size:14px;font-weight:700}.drop{position:relative}.menu{display:none;position:absolute;z-index:10;top:76px;left:0;width:360px;background:#fff;border:1px solid var(--line);box-shadow:0 18px 48px rgba(15,23,42,.18);border-radius:10px;padding:10px;grid-template-columns:1fr 1fr;gap:6px}.menu.show{display:grid}.menu label{font-size:14px;font-weight:700;padding:8px;border-radius:6px;cursor:pointer}.menu label:hover{background:#f3f6fb}.card{background:white;border:1px solid var(--line);border-radius:12px;margin-top:16px;box-shadow:0 4px 14px rgba(15,23,42,.05);padding:18px}.cardHead{display:flex;justify-content:space-between;align-items:center;margin-bottom:10px}.card h3{margin:0;font-size:20px;font-weight:900}.note{font-size:14px;color:#374151}.info{display:inline-flex;align-items:center;justify-content:center;width:18px;height:18px;border:1px solid #a9b2c1;border-radius:50%;font-size:12px;color:#64748b;margin-left:6px}.heatContainer{display:flex;border:1px solid var(--line);border-radius:2px}.heatLeftCol{flex:0 0 72px;background:#fff;z-index:2}.heatLeftCol>div{height:18px;margin-bottom:1px;display:flex;align-items:center;justify-content:flex-end;padding-right:10px;font-size:13px;font-weight:700;color:#1f2937}.heatLeftCorner{height:18px;margin-bottom:1px}.heatwrap{overflow-x:auto;flex:1;padding:0}.heatgrid{display:grid;grid-auto-rows:18px;gap:1px}.heatCell{height:18px;border:1px solid rgba(255,255,255,.55);font-size:0}.hourLabel,.dateLabel{height:18px;text-align:center;font-size:12px;font-weight:700;color:#111827}.dateLabel{font-size:14px}.legend{display:flex;align-items:center;gap:14px;margin:14px 0 0 22px}.grad{height:16px;flex:1;max-width:1460px;background:linear-gradient(90deg,#f7fbff 0%,#d9ecff 10%,#72c7ff 23%,#1f8bff 35%,#35d77b 48%,#fff14b 60%,#ff9c1a 72%,#ef233c 83%,#ca19c9 92%,#4b006e 100%);border-radius:2px}.ticks{display:flex;justify-content:space-between;margin-left:76px;margin-top:4px;max-width:1460px;font-size:13px}.tableWrap{overflow-x:auto;border:1px solid var(--line);border-radius:8px}.matrix{border-collapse:collapse;min-width:1500px;width:100%;font-size:14px}.matrix th,.matrix td{border:1px solid #e5e7eb;text-align:center;padding:8px 10px;white-space:nowrap}.matrix th{background:#f8fafc;font-weight:900}.matrix td:first-child,.matrix th:first-child{position:sticky;left:0;background:#fff;font-weight:900;z-index:1}.matrix th:first-child{background:#f8fafc;z-index:2}.scrollHint{height:12px;background:linear-gradient(90deg,#9ca3af 0 62%,#e5e7eb 62%);border-radius:10px;margin-top:8px}.infoStrip{margin-top:14px;background:#eef6ff;border:1px solid #bdd7ff;border-radius:8px;padding:13px 18px;color:#1f2937;display:flex;gap:10px;align-items:center;font-size:16px}.toast{position:fixed;right:28px;bottom:28px;background:#111827;color:white;padding:12px 18px;border-radius:8px;opacity:0;transform:translateY(20px);transition:.25s;z-index:30}.toast.show{opacity:1;transform:translateY(0)}
+.app{display:flex;min-height:100vh}.sidebar{width:260px;background:#fff;border-right:1px solid var(--line);padding:28px 14px;display:flex;flex-direction:column;gap:28px;position:fixed;left:0;top:0;bottom:0;z-index:10}.brand{display:flex;align-items:center;gap:14px;padding:0 16px}.logo{width:54px;height:54px;position:relative}.logo:before{content:"";position:absolute;left:6px;top:13px;width:34px;height:22px;border:6px solid var(--blue);border-radius:18px;background:#fff}.logo:after{content:"";position:absolute;left:14px;bottom:0;width:5px;height:18px;background:var(--blue);box-shadow:14px 0 0 var(--blue),28px 0 0 var(--blue);border-radius:6px;transform:skewX(-18deg)}.brand h1{font-size:24px;margin:0;font-weight:800;letter-spacing:.5px}.brand p{margin:3px 0 0;font-size:12px;font-weight:700;letter-spacing:1px}.nav{display:flex;flex-direction:column;gap:10px}.nav a{height:58px;border-radius:8px;display:flex;align-items:center;gap:14px;padding:0 22px;text-decoration:none;color:#1f2937;font-size:18px;font-weight:700;cursor:pointer}.nav a.active{background:var(--blue);color:white;box-shadow:0 8px 20px rgba(11,111,243,.22)}.nav svg{width:24px;height:24px}.sideFoot{margin-top:auto;border-top:1px solid var(--line);padding:18px 16px 0;color:#4b5563;line-height:2;font-size:13px}.main{margin-left:260px;width:calc(100% - 260px);padding:22px 28px 28px}.top{display:flex;justify-content:space-between;gap:20px;align-items:flex-start}.title h2{margin:0;font-size:32px;line-height:1.15;font-weight:900}.title p{margin:10px 0 0;font-size:15px;color:#4b5563}.status{display:flex;align-items:center;gap:16px;white-space:nowrap;font-size:14px}.pill{background:#eaf2ff;color:#0a63d8;border:1px solid #c9ddff;padding:6px 11px;border-radius:7px;font-weight:700}.switch{width:54px;height:28px;border-radius:16px;background:var(--blue);position:relative;display:inline-block;vertical-align:middle;cursor:pointer}.switch:after{content:"";position:absolute;width:22px;height:22px;border-radius:50%;background:white;right:3px;top:3px;box-shadow:0 2px 6px rgba(0,0,0,.25)}.switch.off{background:#cbd5e1}.switch.off:after{right:29px}.btn{height:44px;border:0;border-radius:7px;padding:0 20px;font-size:16px;font-weight:800;cursor:pointer;display:inline-flex;align-items:center;gap:8px}.btn.primary{background:var(--blue);color:white}.btn.excel{border:1px solid #19a76f;color:#0e8c58;background:#fff}.btn:hover{filter:brightness(.97)}.filter{margin-top:20px;background:white;border:1px solid var(--line);border-radius:10px;padding:16px 18px;display:grid;grid-template-columns:430px 1fr auto auto;gap:18px;align-items:end;box-shadow:0 4px 14px rgba(15,23,42,.04)}.field label{font-size:15px;font-weight:800;display:block;margin-bottom:8px}.datebox{display:flex;align-items:center;gap:8px}.datebox input{height:38px;border:1px solid #d7dde7;border-radius:7px;padding:0 10px;font-size:14px;min-width:190px}.datebox span{color:#6b7280}.selectbox{min-height:40px;border:1px solid #d7dde7;border-radius:7px;padding:5px 8px;display:flex;align-items:center;gap:7px;flex-wrap:wrap;background:#fff;cursor:pointer}.chip{background:#eef5ff;border:1px solid #bdd6ff;color:#0966d8;border-radius:5px;padding:5px 10px;font-size:14px;font-weight:700}.drop{position:relative}.menu{display:none;position:absolute;z-index:10;top:76px;left:0;width:360px;background:#fff;border:1px solid var(--line);box-shadow:0 18px 48px rgba(15,23,42,.18);border-radius:10px;padding:10px;grid-template-columns:1fr 1fr;gap:6px}.menu.show{display:grid}.menu label{font-size:14px;font-weight:700;padding:8px;border-radius:6px;cursor:pointer}.menu label:hover{background:#f3f6fb}.card{background:white;border:1px solid var(--line);border-radius:12px;margin-top:16px;box-shadow:0 4px 14px rgba(15,23,42,.05);padding:18px}.cardHead{display:flex;justify-content:space-between;align-items:center;margin-bottom:10px}.card h3{margin:0;font-size:20px;font-weight:900}.note{font-size:14px;color:#374151}.info{display:inline-flex;align-items:center;justify-content:center;width:18px;height:18px;border:1px solid #a9b2c1;border-radius:50%;font-size:12px;color:#64748b;margin-left:6px}.heatContainer{display:flex;border:1px solid var(--line);border-radius:2px}.heatLeftCol{flex:0 0 72px;background:#fff}.heatLeftCol>div{height:18px;margin-bottom:1px;display:flex;align-items:center;justify-content:flex-end;padding-right:10px;font-size:13px;font-weight:700;color:#1f2937}.heatLeftCorner{height:18px;margin-bottom:1px}.heatwrap{overflow-x:auto;flex:1;padding:0}.heatgrid{display:grid;grid-auto-rows:18px;gap:1px}.heatCell{height:18px;border:1px solid rgba(255,255,255,.55);font-size:0}.hourLabel,.dateLabel{height:18px;text-align:center;font-size:12px;font-weight:700;color:#111827}.dateLabel{font-size:14px}.legend{display:flex;align-items:center;gap:14px;margin:14px 0 0 22px}.grad{height:16px;flex:1;max-width:1460px;background:linear-gradient(90deg,#f7fbff 0%,#d9ecff 10%,#72c7ff 23%,#1f8bff 35%,#35d77b 48%,#fff14b 60%,#ff9c1a 72%,#ef233c 83%,#ca19c9 92%,#4b006e 100%);border-radius:2px}.ticks{display:flex;justify-content:space-between;margin-left:76px;margin-top:4px;max-width:1460px;font-size:13px}.tableWrap{overflow-x:auto;border:1px solid var(--line);border-radius:8px}.matrix{border-collapse:collapse;min-width:1500px;width:100%;font-size:14px}.matrix th,.matrix td{border:1px solid #e5e7eb;text-align:center;padding:8px 10px;white-space:nowrap}.matrix th{background:#f8fafc;font-weight:900}.matrix td:first-child,.matrix th:first-child{position:sticky;left:0;background:#fff;font-weight:900;z-index:1}.matrix th:first-child{background:#f8fafc;z-index:2}.scrollHint{height:12px;background:linear-gradient(90deg,#9ca3af 0 62%,#e5e7eb 62%);border-radius:10px;margin-top:8px}.infoStrip{margin-top:14px;background:#eef6ff;border:1px solid #bdd7ff;border-radius:8px;padding:13px 18px;color:#1f2937;display:flex;gap:10px;align-items:center;font-size:16px}.toast{position:fixed;right:28px;bottom:28px;background:#111827;color:white;padding:12px 18px;border-radius:8px;opacity:0;transform:translateY(20px);transition:.25s;z-index:30}.toast.show{opacity:1;transform:translateY(0)}
 @media(max-width:1200px){.sidebar{width:210px}.main{margin-left:210px;width:calc(100% - 210px)}.filter{grid-template-columns:1fr}.status{flex-wrap:wrap}.top{flex-direction:column}}
 </style></head><body>
 <div class="app"><aside class="sidebar"><div class="brand"><div class="logo"></div><div><h1>广州气象</h1><p>GUANGZHOU METEO</p></div></div>
@@ -50,10 +50,18 @@ const pages = {
 function $id(x){return document.getElementById(x)}
 
 async function init(){
-  const res = await fetch('/api/meta');
-  const meta = await res.json();
-  latestActualHour = meta.latest_actual_hour;
-  todayStart = meta.today_start;
+  try {
+    const res = await fetch('/api/meta');
+    if (!res.ok) throw new Error(`HTTP ${res.status}`);
+    const meta = await res.json();
+    latestActualHour = meta.latest_actual_hour;
+    todayStart = meta.today_start;
+  } catch(err) {
+    console.error('init error:', err);
+    $id('pageTitle').textContent = '数据加载失败';
+    $id('pageSub').textContent = '请检查服务器是否启动，然后刷新页面';
+    return;
+  }
   setDefaultTime();
   updateTime();
   renderChips(); renderMenu();
@@ -137,7 +145,7 @@ function pickerValue(id){
   // datetime-local 值为 YYYY-MM-DDTHH:MM，转为 YYYY-MM-DD HH:00
   const v = $id(id).value;
   if (!v) return '';
-  return v.replace('T',' ').slice(0,16)+':00';
+  return v.replace('T',' ');
 }
 
 async function fetchData(){
@@ -155,13 +163,17 @@ async function fetchData(){
     timeField = 'target_hour';
   }
   const url = `${apiPath}?start=${encodeURIComponent(s)}&end=${encodeURIComponent(e)}&districts=${encodeURIComponent(selected.join(','))}`;
-  const res = await fetch(url);
-  const json = await res.json();
-  cachedData = json.data || [];
-  // 使用实际生效的时间范围，而非选择器的原始值
-  effectiveStart = s;
-  effectiveEnd = (currentMode==='actual' && json.effective_end) ? json.effective_end : e;
-  // 不修改时间选择器的值，避免视觉跳变
+  try {
+    const res = await fetch(url);
+    if (!res.ok) throw new Error(`HTTP ${res.status}`);
+    const json = await res.json();
+    cachedData = json.data || [];
+    effectiveStart = s;
+    effectiveEnd = (currentMode==='actual' && json.effective_end) ? json.effective_end : e;
+  } catch(err) {
+    console.error('fetchData error:', err);
+    toast('数据加载失败，请稍后重试');
+  }
   return timeField;
 }
 
@@ -203,13 +215,21 @@ async function renderAll(){
   renderHeat(timeField); renderTable(timeField);
 }
 
-async function applyFilter(){ await renderAll(); toast('已按时间与行政区重新筛选'); }
+async function applyFilter(){
+  await renderAll();
+  document.querySelector('.heatwrap').scrollLeft = 0;
+  document.querySelector('.tableWrap').scrollLeft = 0;
+  toast('已按时间与行政区重新筛选');
+}
 
 function toast(msg){const t=$id('toast'); t.textContent=msg; t.classList.add('show'); setTimeout(()=>t.classList.remove('show'),1800)}
 
 async function exportExcel(){
-  if (!effectiveStart || !effectiveEnd) return;
-  const s = effectiveStart, e = effectiveEnd;
+  // 使用选择器当前值 + 生效约束
+  let s = pickerValue('start'), e = pickerValue('end');
+  if (currentMode === 'actual' && latestActualHour && e > latestActualHour) e = latestActualHour;
+  if (currentMode === 'forecast' && todayStart && s < todayStart) s = todayStart;
+  if (!s || !e) return;
   const apiPath = currentMode === 'actual' ? '/api/export/actual' : '/api/export/forecast';
   const filename = currentMode === 'actual' ? '实际降雨矩阵.xls' : '未来预估矩阵.xls';
   const url = `${apiPath}?start=${encodeURIComponent(s)}&end=${encodeURIComponent(e)}&districts=${encodeURIComponent(selected.join(','))}`;
@@ -218,12 +238,18 @@ async function exportExcel(){
 }
 
 async function manualRefresh(){
-  await fetch('/api/refresh', {method:'POST'});
-  const res = await fetch('/api/meta');
-  const meta = await res.json();
-  latestActualHour = meta.latest_actual_hour;
-  todayStart = meta.today_start;
-  updateTime(); await renderAll(); toast('数据已手动刷新');
+  try {
+    await fetch('/api/refresh', {method:'POST'});
+    const res = await fetch('/api/meta');
+    if (!res.ok) throw new Error(`HTTP ${res.status}`);
+    const meta = await res.json();
+    latestActualHour = meta.latest_actual_hour;
+    todayStart = meta.today_start;
+    updateTime(); await renderAll(); toast('数据已手动刷新');
+  } catch(err) {
+    console.error('manualRefresh error:', err);
+    toast('刷新失败，请稍后重试');
+  }
 }
 
 function toggleAuto(){ $id('toggle').classList.toggle('off'); toast($id('toggle').classList.contains('off')?'已关闭自动更新':'已开启自动更新');}

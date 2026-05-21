@@ -1,12 +1,11 @@
 """数据同步 — 和风天气 API 对接与数据库写入"""
 
-import asyncio
 import logging
 from datetime import datetime, timedelta, timezone
 
 import httpx
 
-from config import DISTRICT_IDS, DISTRICTS, QWEATHER_KEY, QWEATHER_BASE
+from config import DISTRICT_IDS, QWEATHER_KEY, QWEATHER_BASE
 from models import get_db, upsert_actual, upsert_forecast, set_meta
 
 logger = logging.getLogger(__name__)
@@ -53,7 +52,6 @@ async def fetch_current_precip(client: httpx.AsyncClient) -> list[dict]:
 async def fetch_168h_forecast(client: httpx.AsyncClient) -> list[dict]:
     """获取 11 个区未来 7 天逐小时预报"""
     results = []
-    issued_at = _now_str()
     for name, loc_id in DISTRICT_IDS.items():
         url = f"{QWEATHER_BASE}/weather/168h?location={loc_id}&key={QWEATHER_KEY}"
         try:
@@ -73,18 +71,18 @@ async def fetch_168h_forecast(client: httpx.AsyncClient) -> list[dict]:
 
 
 async def fetch_historical_10d(client: httpx.AsyncClient) -> list[dict]:
-    """尝试获取过去 10 天逐小时历史数据（和风 Time Machine），失败则返回空列表"""
+    """尝试获取过去 10 天逐小时历史数据（和风 Time Machine）"""
     results = []
     today = datetime.now(TZ).replace(hour=23, minute=0, second=0, microsecond=0)
     for days_ago in range(10, 0, -1):
         d = today - timedelta(days=days_ago)
         date_str = d.strftime("%Y%m%d")
+        day_ok = False
         for name, loc_id in DISTRICT_IDS.items():
             url = f"{QWEATHER_BASE}/historical/weather?location={loc_id}&date={date_str}&key={QWEATHER_KEY}"
             try:
                 data = await _get(client, url)
                 for h in data.get("weatherHourly", []):
-                    # Time Machine 返回: { "time": "2026-05-15T00:00+08:00", "precip": "0.0", ... }
                     t = datetime.fromisoformat(h["time"])
                     precip = float(h["precip"])
                     results.append({
@@ -92,9 +90,11 @@ async def fetch_historical_10d(client: httpx.AsyncClient) -> list[dict]:
                         "hour": _hour_str(t),
                         "precipitation": precip,
                     })
+                day_ok = True
             except Exception as e:
-                logger.info(f"历史数据不可用 ({name} {date_str}): {e}")
-                return results  # 遇到失败立即返回已获取的数据
+                logger.error(f"历史数据不可用 ({name} {date_str}): {e}")
+        if not day_ok:
+            logger.warning(f"历史数据第 {days_ago} 天前 ({date_str}) 全部拉取失败，已跳过")
     return results
 
 

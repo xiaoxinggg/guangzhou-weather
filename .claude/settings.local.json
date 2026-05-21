@@ -18,7 +18,24 @@
       "Bash(netstat -ano)",
       "Bash(cmd //c \"for /f \\\\\"tokens=5\\\\\" %a in \\('netstat -ano ^| findstr :8000 ^| findstr LISTENING'\\) do taskkill /F /PID %a\")",
       "Bash(cmd //c \"for /f \\\\\"tokens=5\\\\\" %a in \\('netstat -ano ^| findstr :8000 ^| findstr LISTENING'\\) do @taskkill /F /PID %a >nul 2>&1\")",
-      "Bash(findstr \":8000.*LISTENING\")"
+      "Bash(findstr \":8000.*LISTENING\")",
+      "Bash(gh auth *)",
+      "Bash(git commit -m ' *)",
+      "Bash(winget install *)",
+      "Bash(\"C:\\\\Program Files\\\\GitHub CLI\\\\gh.exe\" auth status)",
+      "Bash(C:\\\\Program Files\\\\GitHub CLI\\\\gh.exe auth *)",
+      "Bash(\"C:\\\\Program Files\\\\GitHub CLI\\\\gh.exe\" auth login --hostname github.com --scopes repo,workflow)",
+      "Bash(\"C:\\\\Program Files\\\\GitHub CLI\\\\gh.exe\" repo create \"guangzhou-weather\" --public --source=. --remote=origin --push)",
+      "Bash(npm install *)",
+      "Bash(zeabur --version)",
+      "Bash(zeabur help *)",
+      "Bash(where zeabur *)",
+      "Bash(zeabur)",
+      "Bash(zeabur auth *)",
+      "Bash(zeabur deploy *)",
+      "Bash(zeabur project *)",
+      "WebFetch(domain:zeabur.com)",
+      "Bash(npx zeabur@latest deploy)"
     ]
   }
 }

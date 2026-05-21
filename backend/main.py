@@ -7,7 +7,6 @@ from contextlib import asynccontextmanager
 from fastapi import FastAPI, Query, HTTPException
 from fastapi.middleware.cors import CORSMiddleware
 from fastapi.responses import HTMLResponse
-from fastapi.staticfiles import StaticFiles
 from apscheduler.schedulers.asyncio import AsyncIOScheduler
 
 from config import DISTRICTS, SYNC_INTERVAL_MINUTES
@@ -227,15 +226,21 @@ _FRONTEND = _os.path.join(_os.path.dirname(__file__), "..", "frontend")
 
 @app.get("/")
 async def root():
-    with open(_os.path.join(_FRONTEND, "index.html"), encoding="utf-8") as f:
-        return HTMLResponse(f.read())
+    try:
+        with open(_os.path.join(_FRONTEND, "index.html"), encoding="utf-8") as f:
+            return HTMLResponse(f.read())
+    except FileNotFoundError:
+        raise HTTPException(404, "index.html not found")
 
 @app.get("/{name}.html")
 async def html_page(name: str):
     if name not in ("index", "actual", "forecast"):
         raise HTTPException(404)
-    with open(_os.path.join(_FRONTEND, f"{name}.html"), encoding="utf-8") as f:
-        return HTMLResponse(f.read())
+    try:
+        with open(_os.path.join(_FRONTEND, f"{name}.html"), encoding="utf-8") as f:
+            return HTMLResponse(f.read())
+    except FileNotFoundError:
+        raise HTTPException(404, f"{name}.html not found")
 
 
 if __name__ == "__main__":
